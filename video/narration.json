@@ -1,0 +1,23 @@
+{
+  "about": "The narrator's lines for the demo video. Lines on a card play one after another. Lines in a scene are anchored to the guide's sentences in the recorded take (say:N = when the scene's Nth guide sentence starts, sayEnd:N = when it ends, counting from 0), so they never cover the moments where the user speaks. 'max' is how long the line may run before it would collide with the next thing that must be heard.",
+  "voice": "simran_en_narration",
+  "lines": [
+    { "id": "n1", "card": "story", "text": "It's nine at night. Your mother's phone is too bright, and you are a thousand kilometres away." },
+    { "id": "n2", "card": "story", "text": "She knows what she wants. She just can't find it, behind small icons and English menus." },
+    { "id": "n3", "card": "story", "text": "What if she could simply say it?" },
+    { "id": "n4", "card": "title", "text": "This is Bolo Guide, running on a real Android phone." },
+
+    { "id": "n5", "scene": "real-font", "anchor": "say:1", "offset": 2.4, "max": 6.3, "text": "It opens Settings, finds the right row on the live screen, and circles it." },
+    { "id": "n6", "scene": "real-font", "anchor": "say:4", "offset": 1.2, "max": 5.0, "text": "Three guided taps, and the text is bigger." },
+
+    { "id": "n7", "scene": "real-wifi", "anchor": "say:0", "offset": 2.3, "max": 5.6, "text": "Don't want to tap at all? Just say: you do it." },
+    { "id": "n8", "scene": "real-wifi", "anchor": "sayEnd:1", "offset": 0.4, "max": 8.2, "text": "Now the guide presses every button itself. Wi-Fi is on, hands free." },
+
+    { "id": "n9", "scene": "practice-brightness", "anchor": "say:0", "offset": 2.1, "max": 5.7, "text": "No phone attached? The same guide runs on a built-in practice phone." },
+    { "id": "n10", "scene": "practice-brightness", "anchor": "say:1", "offset": 1.4, "max": 4.1, "text": "A wrong tap breaks nothing. It simply points again." },
+    { "id": "n11", "scene": "practice-brightness", "anchor": "say:3", "offset": 0.2, "max": 3.6, "text": "Did not catch that? Just ask it to repeat." },
+    { "id": "n12", "scene": "practice-brightness", "anchor": "say:5", "offset": 0.3, "max": 3.0, "text": "Slide, and the screen really dims." },
+
+    { "id": "n13", "card": "outro", "text": "Bolo Guide. One command to run, and no API keys. Next: an Android app that draws the ring on the phone itself." }
+  ]
+}

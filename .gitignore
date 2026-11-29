@@ -1,0 +1,11 @@
+.env
+.DS_Store
+.claude/
+.agents/
+skills-lock.json
+node_modules/
+video/out/
+video/work/
+video/edit/public/take.mp4
+video/edit/out/
+video/edit/public/narration/

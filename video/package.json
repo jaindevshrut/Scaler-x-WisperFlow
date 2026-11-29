@@ -1,0 +1,9 @@
+{
+  "name": "bolo-guide-video",
+  "private": true,
+  "type": "module",
+  "description": "Records and assembles the Bolo Guide demo video. Not needed to run the app.",
+  "dependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

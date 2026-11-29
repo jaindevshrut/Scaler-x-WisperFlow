@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolo Guide — बोलो गाइड</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --saffron: #f57c00; --saffron-soft: #ffe0b2; --ink: #1d2433; --muted: #5d6679; --paper: #fff7ec; --green: #2e7d32; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100dvh; background: var(--paper); color: var(--ink);
+    font-family: system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; padding: 24px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* ---------- intro (left on desktop, slim bar on phones) ---------- */
+  .intro { max-width: 400px; }
+  .intro h1 { margin: 0 0 4px; font-size: 40px; line-height: 1.15; }
+  .intro h1 span { color: var(--saffron); }
+  .intro .tag { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+  .intro ol { padding-left: 22px; line-height: 1.6; margin: 0 0 16px; }
+  .intro .note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--saffron-soft); padding-left: 10px; }
+  #langBtn { border: 2px solid var(--ink); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; margin-bottom: 18px; }
+
+  /* ---------- phone frame ---------- */
+  .phone { width: min(390px, 100%); height: min(820px, calc(100dvh - 48px)); min-height: 620px; background: #000;
+    border: 10px solid #111; border-radius: 42px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 30px 60px rgba(29, 36, 51, .25); }
+
+  /* ---------- the simulated phone (English UI, small icons: the thing users struggle with) ---------- */
+  .screen { --fs: 1; --br: .9; flex: 1; min-height: 0; background: #f2f4f8; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; font-size: calc(15px * var(--fs));
+    filter: brightness(calc(.3 + .7 * var(--br))); transition: filter .2s; }
+  .status { display: flex; justify-content: space-between; padding: 8px 18px 4px; font-size: 13px; font-weight: 600; }
+  .page { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 14px 48px; }
+  .page h2 { font-size: 1.5em; font-weight: 500; margin: 6px 0 14px; display: flex; align-items: center; gap: 8px; }
+  .back { border: 0; background: none; font-size: 1.1em; padding: 4px 8px; }
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 8px; padding-top: 28px; }
+  .app { border: 0; background: none; display: grid; justify-items: center; gap: 6px; font-size: .8em; padding: 6px 0; }
+  .app i { font-style: normal; font-size: 30px; width: 58px; height: 58px; border-radius: 18px; background: #fff;
+    display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); }
+  .row { width: 100%; text-align: left; border: 0; background: #fff; border-radius: 16px; padding: .85em 1em; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 14px; }
+  .row i { font-style: normal; font-size: 1.3em; }
+  .row > span { flex: 1; }
+  .row small { display: block; color: var(--muted); font-size: .8em; }
+  .row.col { flex-direction: column; align-items: stretch; gap: 10px; }
+  input[type=range] { width: 100%; height: 34px; accent-color: #1a73e8; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg button { border: 1px solid #c5cad3; background: #fff; border-radius: 10px; padding: 8px 2px; font-size: .78em; }
+  .seg button.on { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+  .switch { width: 46px; height: 26px; border-radius: 13px; background: #b8bec9; position: relative; flex: none; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .row.on .switch { background: #1a73e8; }
+  .row.on .switch::after { left: 23px; }
+
+  /* ---------- the guide's highlight: a glowing ring + spotlight on the one thing to tap ---------- */
+  .target, #ring { position: relative; z-index: 5; outline: 4px solid var(--saffron); outline-offset: 3px; border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(10, 14, 25, .55); animation: ring 1.1s ease-in-out infinite; }
+  .target::after, #ring::after { content: "👆"; position: absolute; right: 6px; bottom: -30px; font-size: 30px; z-index: 6;
+    pointer-events: none; animation: tap .7s ease-in-out infinite alternate; }
+  #ring { position: absolute; pointer-events: none; }
+
+  /* ---------- real phone mode: a live Android screen mirrored through adb ---------- */
+  #real { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  #real img { width: 100%; height: 100%; display: block; user-select: none; touch-action: none; -webkit-user-drag: none; cursor: pointer; transition: filter .3s; }
+  body.real .phone { --h: min(900px, calc(100dvh - 48px)); height: var(--h); min-height: 0; width: calc((var(--h) - 20px) * var(--ar, .4455) + 20px); }
+  body.real .intro .guide { border: 2px solid var(--saffron); border-radius: 18px; margin-bottom: 16px; }
+  body.real .intro ol { display: none; }
+  #modeBtn { border: 2px solid var(--saffron); background: #fff8ef; border-radius: 999px; padding: 8px 16px; font-weight: 600; margin: 0 0 18px 6px; }
+  @keyframes ring { 50% { outline-offset: 9px; outline-color: #ffd180; } }
+  @keyframes tap { to { transform: translateY(-8px); } }
+
+  /* ---------- the guide panel (in production: an overlay on the real phone) ---------- */
+  .guide { background: #fff; border-top: 4px solid var(--saffron); padding: 12px 14px 14px; display: grid; gap: 8px; transition: background .3s; }
+  .guide.done { background: #e8f5e9; border-color: var(--green); }
+  #cap { font-size: 19px; font-weight: 600; line-height: 1.35; margin: 0; min-height: 2.7em; }
+  #capSub { font-size: 13px; color: var(--muted); margin: 0; min-height: 1.3em; }
+  #heard { font-size: 13px; color: var(--saffron); margin: 0; min-height: 1.3em; font-style: italic; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #mic { border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; padding: 14px; }
+  #mic.listening { background: #c62828; animation: pulse 1.2s infinite; }
+  #mic.speaking { background: var(--saffron); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(198, 40, 40, .18); } }
+  #chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  #chips button { border: 1px solid var(--saffron); background: #fff8ef; border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+
+  @media (max-width: 860px) {
+    body { padding: 0; gap: 0; align-items: stretch; flex-direction: column; flex-wrap: nowrap; }
+    .intro { max-width: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; }
+    .intro h1 { font-size: 20px; margin: 0; }
+    .intro .tag, .intro ol, .intro .note { display: none; }
+    #langBtn { margin: 0; padding: 4px 12px; }
+    .phone { width: 100%; flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .target, .target::after, #ring, #ring::after, #mic.listening { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>बोलो गाइड <span>Bolo Guide</span></h1>
+  <p class="tag">Say what you want to do on your phone. The guide circles the exact button and talks you through it, in Hindi.</p>
+  <button id="langBtn" aria-label="Switch language"></button><button id="modeBtn" hidden></button>
+  <ol>
+    <li>Open in <b>Chrome or Edge</b>, tap the mic and allow the microphone.</li>
+    <li>Say <b>“ब्राइटनेस कम करो”</b> (reduce the brightness).</li>
+    <li>Tap the glowing button, or say <b>“आप कर दो”</b> (you do it) and it finishes the task by voice alone.</li>
+    <li>Stuck? Say <b>“दोबारा बताओ”</b> (tell me again) or <b>“रुको”</b> (wait).</li>
+  </ol>
+  <p class="note" id="realNote"></p>
+</div>
+
+<div class="phone">
+  <div class="screen" id="screen">
+    <div class="status"><span id="clock"></span><span><span id="wifiIcon">📶</span> 🔋</span></div>
+
+    <section class="page" id="home">
+      <div class="apps">
+        <button class="app"><i>📞</i>Phone</button>
+        <button class="app"><i>💬</i>Messages</button>
+        <button class="app"><i>📷</i>Camera</button>
+        <button class="app"><i>🖼️</i>Gallery</button>
+        <button class="app" data-go="settings"><i>⚙️</i>Settings</button>
+        <button class="app"><i>⏰</i>Clock</button>
+      </div>
+    </section>
+
+    <section class="page" id="settings" hidden>
+      <h2><button class="back" data-go="home" aria-label="Back">←</button>Settings</h2>
+      <button class="row" data-go="wifi"><i>📶</i><span>Network &amp; internet<small>Wi-Fi, mobile data</small></span></button>
+      <button class="row" data-go="display"><i>🔆</i><span>Display<small>Brightness, font size</small></span></button>
+      <button class="row" data-go="sound"><i>🔔</i><span>Sound &amp; vibration<small>Volume, ringtone</small></span></button>
+      <button class="row"><i>🔋</i><span>Battery<small>82%</small></span></button>
+      <button class="row"><i>ℹ️</i><span>About phone</span></button>
+    </section>
+
+    <section class="page" id="display" hidden>
+      <h2><button class="back" data-go="settings" aria-label="Back">←</button>Display</h2>
+      <div class="row col" id="brRow"><span>Brightness level</span><input type="range" id="br" min="0" max="100" value="90" aria-label="Brightness level"></div>
+      <div class="row col"><span>Font size</span>
+        <div class="seg">
+          <button data-font="0">Small</button><button data-font="1">Default</button><button data-font="2">Large</button><button data-font="3">Largest</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="wifi" hidden>
+      <h2><button class="back" data-go="settings" aria-label="Back">←</button>Network &amp; internet</h2>
+      <button class="row" id="wifiRow" data-toggle="wifi"><span>Wi-Fi<small id="wifiState"></small></span><b class="switch"></b></button>
+    </section>
+
+    <section class="page" id="sound" hidden>
+      <h2><button class="back" data-go="settings" aria-label="Back">←</button>Sound &amp; vibration</h2>
+      <div class="row col" id="volRow"><span>Ring volume <small id="volVal"></small></span><input type="range" id="vol" min="0" max="100" value="30" aria-label="Ring volume"></div>
+    </section>
+  </div>
+
+  <div id="real" hidden>
+    <img id="realImg" alt="Live screen of the connected Android phone" draggable="false">
+    <div id="ring" hidden></div>
+  </div>
+
+  <div class="guide" id="guide">
+    <p id="cap" aria-live="polite"></p>
+    <p id="capSub"></p>
+    <p id="heard"></p>
+    <button id="mic"></button>
+    <div id="chips"></div>
+  </div>
+</div>
+
+<script type="module">
+import { parse } from './intent.js';
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const screen = $('#screen'), br = $('#br'), vol = $('#vol');
+
+// ================= simulated phone =================
+const phone = { page: 'home', wifi: false, font: 1 };
+const FONT_SCALE = [0.85, 1, 1.2, 1.45];
+
+function render() {
+  $$('.page').forEach((p) => (p.hidden = p.id !== phone.page));
+  screen.style.setProperty('--fs', FONT_SCALE[phone.font]);
+  screen.style.setProperty('--br', br.value / 100);
+  $$('[data-font]').forEach((b) => b.classList.toggle('on', +b.dataset.font === phone.font));
+  $('#wifiRow').classList.toggle('on', phone.wifi);
+  $('#wifiState').textContent = phone.wifi ? 'Connected to Home-WiFi' : 'Off';
+  $('#wifiIcon').style.opacity = phone.wifi ? 1 : 0.2;
+  $('#volVal').textContent = vol.value + '%';
+}
+
+function act(el) {
+  if (el.dataset.go) phone.page = el.dataset.go;
+  if (el.dataset.font) phone.font = +el.dataset.font;
+  if (el.dataset.toggle) phone.wifi = !phone.wifi;
+  render();
+}
+
+// ================= what the guide says: [हिंदी, English] =================
+const L = {
+  hello: ['नमस्ते! माइक दबाइए और बताइए, फ़ोन में क्या करना है?', 'Hello! Tap the mic and tell me what you want to do on the phone.'],
+  greet: ['नमस्ते! बताइए, फ़ोन में क्या करना है?', 'Hello! Tell me, what do you want to do on the phone?'],
+  unknown: ['माफ़ कीजिए, यह काम मुझे अभी नहीं आता। अभी चार कामों में मदद मिल सकती है: स्क्रीन की रोशनी, अक्षरों का आकार, वाई-फाई, और घंटी की आवाज़।', 'Sorry, I cannot do that yet. Right now I can help with four things: screen brightness, text size, Wi-Fi and ring volume.'],
+  wrong: ['यह नहीं। जो बटन चमक रहा है, उसी को दबाइए।', 'Not that one. Tap the button that is glowing.'],
+  wrongWay: ['थोड़ा और। दूसरी तरफ़ खिसकाकर देखिए।', 'A bit more. Try sliding it the other way.'],
+  paused: ['ठीक है, रुक जाते हैं। जब तैयार हों, तो "आगे" बोलिए।', 'Okay, pausing. Say "continue" when you are ready.'],
+  stopped: ['ठीक है, रहने देते हैं।', 'Okay, leaving it.'],
+  auto: ['ठीक है, अब यह अपने-आप होगा। आप बस देखिए।', 'Okay, it will happen by itself now. Just watch.'],
+  nag: ['कोई बात नहीं, आराम से।', 'No hurry, take your time.'],
+  opened: ['सेटिंग्स खुल गई है।', 'Settings is open.'],
+  lost: ['माफ़ कीजिए, फ़ोन की यह स्क्रीन पहचान में नहीं आई। एक बार फिर बोलकर देखिए।', 'Sorry, I could not find that on this phone screen. Please ask once more.'],
+  noMic: ['माइक की अनुमति नहीं मिली। नीचे के बटन दबाकर आज़माइए।', 'Microphone is blocked. Use the buttons below instead.'],
+  noSR: ['इस ब्राउज़र में आवाज़ पहचान नहीं चलती। क्रोम में खोलिए, या नीचे के बटन दबाइए।', 'Voice recognition is not available in this browser. Open in Chrome, or tap the buttons below.'],
+  micOff: ['🎤 दबाकर बोलिए', '🎤 Tap to speak'],
+  micOn: ['बोलिए, सुन रहे हैं…', 'Listening… speak now'],
+  micSpeaking: ['🔊 गाइड बोल रहा है…', '🔊 Guide is speaking…'],
+  lang: ['English', 'हिंदी'],
+};
+const CHIPS = {
+  idle: [['ब्राइटनेस कम करो', 'Reduce the brightness'], ['अक्षर बड़े करो', 'Make the text bigger'], ['वाई-फाई चालू करो', 'Turn on the wifi'], ['आवाज़ बढ़ाओ', 'Increase the volume']],
+  task: [['दोबारा बताओ', 'Tell me again'], ['रुको', 'Wait'], ['आप कर दो', 'You do it'], ['रहने दो', 'Cancel']],
+};
+
+// Per task: what to say at the start, at the end, and when there is nothing left to do.
+const SAY = {
+  brightness: {
+    down: { intro: ['ठीक है, स्क्रीन की रोशनी कम करते हैं।', 'Okay, let us reduce the screen brightness.'], outro: ['हो गया! स्क्रीन की रोशनी कम हो गई।', 'Done! The screen is dimmer now.'] },
+    up: { intro: ['ठीक है, स्क्रीन की रोशनी बढ़ाते हैं।', 'Okay, let us increase the screen brightness.'], outro: ['हो गया! स्क्रीन की रोशनी बढ़ गई।', 'Done! The screen is brighter now.'] },
+    already: ['रोशनी पहले से ही उतनी है। इससे आगे नहीं जाएगी।', 'The brightness is already at that end.'],
+  },
+  volume: {
+    down: { intro: ['ठीक है, घंटी की आवाज़ कम करते हैं।', 'Okay, let us lower the ring volume.'], outro: ['हो गया! घंटी की आवाज़ कम हो गई।', 'Done! The ring volume is lower now.'] },
+    up: { intro: ['ठीक है, घंटी की आवाज़ बढ़ाते हैं।', 'Okay, let us raise the ring volume.'], outro: ['हो गया! घंटी की आवाज़ बढ़ गई।', 'Done! The ring volume is higher now.'] },
+    already: ['आवाज़ पहले से ही उतनी है। इससे आगे नहीं जाएगी।', 'The volume is already at that end.'],
+  },
+  wifi: {
+    down: { intro: ['ठीक है, वाई-फाई बंद करते हैं।', 'Okay, let us turn Wi-Fi off.'], outro: ['हो गया! वाई-फाई बंद हो गया।', 'Done! Wi-Fi is off.'] },
+    up: { intro: ['ठीक है, वाई-फाई चालू करते हैं।', 'Okay, let us turn Wi-Fi on.'], outro: ['हो गया! वाई-फाई चालू हो गया।', 'Done! Wi-Fi is on.'] },
+    already: ['वाई-फाई पहले से ही वैसा है।', 'Wi-Fi is already set that way.'],
+  },
+  font: {
+    down: { intro: ['ठीक है, अक्षर छोटे करते हैं।', 'Okay, let us make the text smaller.'], outro: ['हो गया! अक्षर छोटे हो गए।', 'Done! The text is smaller now.'] },
+    up: { intro: ['ठीक है, अक्षर बड़े करते हैं।', 'Okay, let us make the text bigger.'], outro: ['हो गया! अक्षर बड़े हो गए। और बड़े चाहिए तो बोलिए: और बड़ा करो।', 'Done! The text is bigger now. Say "even bigger" if you want more.'] },
+    already: ['अक्षर पहले से ही उतने हैं। इससे आगे नहीं जाएँगे।', 'The text is already at that size limit.'],
+  },
+};
+const SLIDE = {
+  down: ['अब इस पट्टी पर उँगली रखकर बाईं तरफ़ खिसकाइए।', 'Now put your finger on this bar and slide it to the left.'],
+  up: ['अब इस पट्टी पर उँगली रखकर दाईं तरफ़ खिसकाइए।', 'Now put your finger on this bar and slide it to the right.'],
+};
+const WIFI_SWITCH = ['अब वाई-फाई के सामने वाले छोटे बटन को दबाइए।', 'Now tap the small switch next to Wi-Fi.'];
+const rowText = (hi, en) => [`अब "${hi}" लिखी हुई पट्टी को दबाइए।`, `Now tap the row that says ${en}.`];
+
+// A walkthrough is a list of steps: one thing to highlight, one sentence, and optionally a "did it work" check.
+// Two drivers know how to find, show and press that thing: the practice phone below, and a real phone after it.
+
+// ================= driver 1: the built-in practice phone =================
+const openSettings = { sel: '[data-go=settings]', t: ['सबसे पहले, गियर जैसे दिखने वाले "सेटिंग्स" बटन को दबाइए।', 'First, tap the gear-shaped Settings button.'] };
+const openRow = (page, hi, en) => ({ sel: `.row[data-go=${page}]`, t: rowText(hi, en) });
+const FONT_NAMES = [['स्मॉल', 'Small'], ['डिफ़ॉल्ट', 'Default'], ['लार्ज', 'Large'], ['लार्जेस्ट', 'Largest']];
+
+function slideStep(input, rowSel, dir) {
+  const start = +input.value, down = dir === 'down';
+  return {
+    sel: rowSel, t: SLIDE[dir],
+    done: () => (down ? +input.value <= start - 5 : +input.value >= start + 5),
+    auto: () => { input.value = down ? Math.max(0, start - 45) : Math.min(100, start + 45); input.dispatchEvent(new Event('change', { bubbles: true })); },
+  };
+}
+
+const sim = {
+  build(topic, dir) {
+    const down = dir === 'down';
+    if (topic === 'brightness') return { already: down ? +br.value <= 5 : +br.value >= 95, steps: [openSettings, openRow('display', 'डिस्प्ले', 'Display'), slideStep(br, '#brRow', dir)] };
+    if (topic === 'volume') return { already: down ? +vol.value <= 5 : +vol.value >= 95, steps: [openSettings, openRow('sound', 'साउंड', 'Sound'), slideStep(vol, '#volRow', dir)] };
+    if (topic === 'wifi') return { already: phone.wifi === !down, steps: [openSettings, openRow('wifi', 'नेटवर्क एंड इंटरनेट', 'Network and internet'), { sel: '#wifiRow', t: WIFI_SWITCH }] };
+    const want = phone.font + (down ? -1 : 1), name = FONT_NAMES[want];
+    return { already: !name, steps: name && [openSettings, openRow('display', 'डिस्प्ले', 'Display'),
+      { sel: `[data-font="${want}"]`, t: [`अब "${name[0]}" लिखे बटन को दबाइए।`, `Now tap the button that says ${name[1]}.`] }] };
+  },
+  begin() { phone.page = 'home'; render(); },
+  find: () => true,
+  show(s) { const el = $(s.sel); el.classList.add('target'); el.scrollIntoView({ block: 'nearest' }); },
+  auto(s) { s.auto ? s.auto() : $(s.sel).click(); }, // the click runs through the same handler as a finger would
+};
+
+// ================= driver 2: a real Android phone or emulator (through the adb bridge in server.mjs) =================
+// ponytail: the labels below are stock Android 15-17 Settings (Pixel). Other brands name these rows differently;
+// the production app would carry a label table per brand, or read them from the phone's own resources.
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const api = async (path, body) => {
+  const r = await fetch('api/' + path, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(path + ' -> ' + r.status);
+  return r.json();
+};
+const img = $('#realImg'), ring = $('#ring');
+let dev = { w: 0, h: 0 }; // the phone's screen size in its own pixels, learned from the first screenshot
+const label = (n) => (n.t || n.d || '').replace(/‑/g, '-').trim(); // Settings writes "Wi‑Fi" with a non-breaking hyphen
+const area = ([a, b, c, d]) => (c - a) * (d - b);
+const holds = (o, i) => o[0] <= i[0] && o[1] <= i[1] && o[2] >= i[2] && o[3] >= i[3];
+const centre = (b) => ({ x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2 });
+
+// The phone's actual setting, so "done" means the setting changed, not just that a finger moved.
+async function read(key) {
+  const { value } = await api('value?key=' + key);
+  if (key === 'volume') { const m = value.match(/volume is (\d+) in range \[(\d+)\.\.(\d+)\]/); return { v: +m[1], min: +m[2], max: +m[3] }; }
+  return { v: Number(value) || (key === 'font' ? 1 : 0) }; // font_scale reads "null" until first changed
+}
+const moved = (key, start, down, slack = 0) => async () => { const now = (await read(key)).v; return down ? now < start - slack : now > start + slack; };
+
+// Find a labelled thing on the live screen. Give the screen two looks to settle, then scroll down to search,
+// unless the step sits in a pop-up (still: true), where a stray swipe would close it.
+async function locate(re, still) {
+  const W = dev.w, H = dev.h || 1e9;
+  for (let i = 0; i < 6; i++) {
+    const { nodes } = await api('ui');
+    const hit = nodes.find((n) => re.test(label(n)) && n.b[3] - n.b[1] > 20 && n.b[3] < H * 0.97);
+    if (hit) return { nodes, hit };
+    if (i >= 2 && !still) await api('swipe', { x1: W / 2, y1: H * 0.7, x2: W / 2, y2: H * 0.4, ms: 300 });
+    await wait(700);
+  }
+  return null;
+}
+
+const displayRow = { re: /^Display( & touch)?$/, t: rowText('डिस्प्ले एंड टच', 'Display and touch') };
+
+const realPhone = {
+  async build(topic, dir) {
+    const down = dir === 'down';
+    if (topic === 'brightness') {
+      const { v } = await read('brightness'); // 0..255
+      return { already: down ? v <= 8 : v >= 250, steps: [displayRow, { re: /^Brightness level$/, t: rowText('ब्राइटनेस लेवल', 'Brightness level') },
+        { re: /^Display brightness$/, kind: 'slide', still: true, dir, t: SLIDE[dir], done: moved('brightness', v, down, 2) }] };
+    }
+    if (topic === 'volume') {
+      const { v, min, max } = await read('volume');
+      return { already: down ? v <= min : v >= max, steps: [{ re: /^Sound( & vibration)?$/, t: rowText('साउंड एंड वाइब्रेशन', 'Sound and vibration') },
+        { re: /^Ring( & notification)? volume$/, kind: 'slide', dir, t: SLIDE[dir], done: moved('volume', v, down) }] };
+    }
+    if (topic === 'wifi') {
+      const { v } = await read('wifi');
+      return { already: (v !== 0) === !down, steps: [{ re: /^Network & internet$/, t: rowText('नेटवर्क एंड इंटरनेट', 'Network and internet') },
+        { re: /^Internet$/, t: rowText('इंटरनेट', 'Internet') }, { re: /^Use Wi-Fi$/, t: WIFI_SWITCH }] };
+    }
+    const { v } = await read('font'); // 0.85 .. 2.0
+    return { already: down ? v <= 0.86 : v >= 1.99, steps: [displayRow, { re: /^Display size (&|and) text$/, t: rowText('डिस्प्ले साइज़ एंड टेक्स्ट', 'Display size and text') },
+      down ? { re: /^Decrease font size$/, t: ['अब माइनस के निशान वाले इस बटन को दबाइए।', 'Now tap this button with the minus sign.'] }
+           : { re: /^Increase font size$/, t: ['अब प्लस के निशान वाले इस बटन को दबाइए।', 'Now tap this button with the plus sign.'] }] };
+  },
+
+  // The guide opens Settings itself, always at the top, then teaches the path from there.
+  async begin() { await api('settings', {}); await wait(900); return L.opened; },
+
+  // Work out the box to highlight (s.box) and, for sliders, where the bar runs (s.track).
+  async find(s) {
+    const found = await locate(s.re, s.still);
+    if (!found) return false;
+    const { nodes, hit } = found, W = dev.w, H = dev.h;
+    if (s.kind === 'slide' && /SeekBar/.test(hit.c)) {
+      const pad = (hit.b[2] - hit.b[0]) * 0.08;
+      s.box = hit.b;
+      s.track = { y: centre(hit.b).y, x1: hit.b[0] + pad, x2: hit.b[2] - pad };
+    } else if (s.kind === 'slide') {
+      // Newer Settings draws sliders the screen tree does not expose: the bar sits between this title and the next one.
+      const below = nodes.filter((n) => n.t && /title$/.test(n.id || '') && n.b[1] > hit.b[3]).map((n) => n.b[1]);
+      const bottom = (below.length ? Math.min(...below) : hit.b[3] + 245) - 30;
+      s.box = [0, hit.b[1] - 30, W, bottom];
+      s.track = { y: (hit.b[3] + bottom) / 2, x1: W * 0.22, x2: W * 0.74 };
+    } else {
+      // The row a label sits in = the smallest tappable box around it.
+      const rows = nodes.filter((n) => n.k && holds(n.b, hit.b) && area(n.b) < W * H * 0.3).sort((p, q) => area(p.b) - area(q.b));
+      s.box = (rows[0] || hit).b;
+    }
+    return true;
+  },
+
+  show(s) {
+    const [a, b, c, d] = s.box, W = dev.w, H = dev.h, pct = (v, of) => (v / of) * 100 + '%';
+    Object.assign(ring.style, { left: pct(a, W), top: pct(b, H), width: pct(c - a, W), height: pct(d - b, H) });
+    ring.hidden = false;
+  },
+
+  async auto(s) {
+    const press = async () => {
+      if (s.kind !== 'slide') return api('tap', centre(s.box));
+      // Drag to a comfortable level (30% or 85% of the bar). If the setting was already past that, go to the end instead.
+      const { y, x1, x2 } = s.track, w = x2 - x1, down = s.dir === 'down';
+      const drag = (to) => api('swipe', { x1: down ? x2 : x1, y1: y, x2: x1 + w * to, y2: y, ms: 500 });
+      await drag(down ? 0.3 : 0.85);
+      await wait(700);
+      if (!(await s.done().catch(() => true))) await drag(down ? 0.04 : 0.96);
+    };
+    try {
+      try { await press(); } catch {
+        // The phone did not answer in time. Look again before deciding: if the button is still there, the press
+        // never landed, so press once more; if it is gone, the press did land and we simply carry on.
+        await wait(2000);
+        if (await this.find(s)) await press();
+      }
+      await wait(800);
+      syncBacklight();
+      if (step() === s) next();
+    } catch { endTask(); say(L.lost); }
+  },
+};
+
+// A finger on the mirrored screen becomes a real tap or swipe on the phone.
+// During a walkthrough only the highlighted thing can be touched, same as on the practice phone.
+async function gesture(g) {
+  const s = step(), isTap = Math.hypot(g.x2 - g.x1, g.y2 - g.y1) < 25;
+  if (s) {
+    if (guide.auto || !s.box) return; // the guide is driving, or is still looking for the button
+    const pad = 30, [a, b, c, d] = s.box;
+    if (g.x1 < a - pad || g.x1 > c + pad || g.y1 < b - pad || g.y1 > d + pad) return say(L.wrong);
+    if (!s.kind && !isTap) return; // a row wants a tap, not a drag
+  }
+  try { await api(isTap ? 'tap' : 'swipe', isTap ? { x: g.x1, y: g.y1 } : g); } catch { return; }
+  await wait(700);
+  syncBacklight();
+  if (!s || step() !== s) return;
+  if (!s.done) return next();
+  (await s.done().catch(() => false)) ? next() : say(L.wrongWay);
+}
+
+let press = null;
+const point = (e) => { const r = img.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * dev.w, y: ((e.clientY - r.top) / r.height) * dev.h }; };
+img.addEventListener('pointerdown', (e) => { e.preventDefault(); img.setPointerCapture(e.pointerId); press = { ...point(e), at: performance.now() }; });
+img.addEventListener('pointerup', (e) => {
+  if (!press) return;
+  const up = point(e), g = { x1: press.x, y1: press.y, x2: up.x, y2: up.y, ms: Math.max(120, performance.now() - press.at) };
+  press = null;
+  gesture(g);
+});
+
+// Screenshots do not capture the backlight, so the mirror dims itself to match the phone's real brightness setting.
+const syncBacklight = () => read('brightness').then(({ v }) => (img.style.filter = `brightness(${0.4 + (0.6 * v) / 255})`)).catch(() => {});
+
+// Mirror the phone: fetch the next screenshot as soon as the last one has been drawn.
+// ponytail: screenshots over adb give 1-3 frames a second. Enough to follow a ring; use scrcpy's video stream if it must be smooth.
+let pumpId = 0;
+async function pump() {
+  const me = ++pumpId;
+  while (live && me === pumpId) {
+    try {
+      const url = URL.createObjectURL(await (await fetch('api/screen?' + Date.now())).blob()), old = img.src;
+      img.src = url;
+      await img.decode();
+      dev = { w: img.naturalWidth, h: img.naturalHeight };
+      $('.phone').style.setProperty('--ar', dev.w / dev.h);
+      if (old.startsWith('blob:')) URL.revokeObjectURL(old);
+    } catch { await wait(1000); }
+    await wait(80);
+  }
+}
+
+// ================= the guide engine (the same for both phones) =================
+const guide = { task: null, i: 0, paused: false, auto: false, fired: -1 };
+let lang = 'hi', lastTopic = null, nagTimer, lastCap = L.hello;
+let driver = sim, live = false, device = null; // live = real phone mode; device = what the adb bridge reported
+const pick = (pair) => pair[lang === 'hi' ? 0 : 1];
+const join = (a, b) => [a[0] + ' ' + b[0], a[1] + ' ' + b[1]];
+const step = () => guide.task?.steps[guide.i];
+
+function caption(pair) {
+  lastCap = pair;
+  $('#cap').textContent = pick(pair);
+  $('#capSub').textContent = lang === 'hi' ? pair[1] : '';
+}
+const say = (pair) => { caption(pair); return speak(pair); };
+
+function clearMark() {
+  $('.target')?.classList.remove('target');
+  ring.hidden = true;
+}
+
+function chips() {
+  $('#chips').replaceChildren(...CHIPS[guide.task ? 'task' : 'idle'].map((pair) => {
+    const b = document.createElement('button');
+    b.textContent = pick(pair);
+    b.onclick = () => hear(pick(pair));
+    return b;
+  }));
+}
+
+let startId = 0;
+async function start(topic, dir) {
+  const me = ++startId; // a newer request wins if two arrive while the phone is still answering
+  endTask();
+  lastTopic = topic;
+  try {
+    const task = await driver.build(topic, dir);
+    if (me !== startId) return;
+    if (task.already) return say(SAY[topic].already);
+    const { intro, outro } = SAY[topic][dir];
+    const opened = await driver.begin();
+    if (me !== startId) return;
+    Object.assign(guide, { task: { ...task, outro }, i: 0, paused: false, auto: false, fired: -1 });
+    chips();
+    showStep(opened ? join(intro, opened) : intro);
+  } catch { say(L.lost); }
+}
+
+async function showStep(prefix) {
+  const s = step(), task = guide.task;
+  s.box = s.track = null; // steps are reused between tasks: forget where this one was last time
+  clearMark();
+  clearTimeout(nagTimer);
+  guide.auto ? caption(s.t) : say(prefix ? join(prefix, s.t) : s.t); // talk first: finding a button on a real phone takes a second
+  const ok = await Promise.resolve(driver.find(s)).catch(() => false);
+  if (guide.task !== task || step() !== s) return; // cancelled or moved on while looking
+  if (!ok) { endTask(); return say(L.lost); }
+  driver.show(s);
+  if (guide.auto) return autoSoon(1100);
+  // one gentle reminder if they go quiet on a step
+  nagTimer = setTimeout(() => { if (guide.task === task && step() === s && !guide.paused && !guide.auto) say(join(L.nag, s.t)); }, 20000);
+}
+
+// Hands-free mode presses each step itself. Exactly one press per step: there is a single timer, and a step
+// that has been pressed is never pressed again, however many times "aap kar do" is said.
+let autoTimer;
+function autoSoon(ms) { clearTimeout(autoTimer); autoTimer = setTimeout(autoStep, ms, guide.task); }
+function autoStep(task) {
+  if (guide.task !== task || !guide.auto) return; // task was cancelled or replaced meanwhile
+  const s = step();
+  if (live && !s.box) return autoSoon(500); // still looking for the button
+  if (guide.fired === guide.i) return;
+  guide.fired = guide.i;
+  driver.auto(s);
+}
+
+function next() {
+  if (++guide.i < guide.task.steps.length) return showStep();
+  const { outro } = guide.task;
+  endTask();
+  $('#guide').classList.add('done');
+  setTimeout(() => $('#guide').classList.remove('done'), 4000);
+  say(outro);
+}
+
+function endTask() {
+  guide.task = null;
+  clearTimeout(nagTimer);
+  clearMark();
+  chips();
+}
+
+// Everything the user says (or taps as a chip) lands here.
+function hear(text) {
+  $('#heard').textContent = '“' + text + '”';
+  const p = parse(text, lastTopic);
+  if (p?.topic) return start(p.topic, p.dir);
+  if (!guide.task) { if (text.trim().length > 2) say(L.unknown); return; }
+  if (p?.command === 'repeat' || p?.command === 'resume') { guide.paused = false; showStep(); }
+  else if (p?.command === 'pause') { guide.paused = true; clearTimeout(nagTimer); say(L.paused); }
+  else if (p?.command === 'stop') { startId++; endTask(); say(L.stopped); }
+  else if (p?.command === 'auto') { guide.auto = true; clearTimeout(nagTimer); say(L.auto).then(() => autoSoon(0)); }
+  // anything else mid-walkthrough is background chatter: ignore it
+}
+
+// Taps on the practice phone. During a walkthrough only the highlighted thing works, so nobody gets lost.
+screen.addEventListener('click', (e) => {
+  const s = step();
+  if (s && !$(s.sel).contains(e.target)) { if (!guide.auto) say(L.wrong); return; }
+  const el = e.target.closest('[data-go],[data-font],[data-toggle]');
+  if (el) act(el);
+  if (s && !s.done) next();
+});
+screen.addEventListener('input', render); // sliders apply live
+screen.addEventListener('change', () => {
+  render();
+  const s = step();
+  if (s?.done) s.done() ? next() : say(L.wrongWay);
+});
+
+// ================= switching between the practice phone and a real one =================
+const SIM_NOTE = 'The phone here is a simulated English-language Android settings app. It stands in for the real phone that the production app will overlay. No microphone? Tap the orange chips instead.';
+
+function setLive(on) {
+  endTask();
+  live = on;
+  driver = on ? realPhone : sim;
+  document.body.classList.toggle('real', on);
+  $('#screen').hidden = on;
+  $('#real').hidden = !on;
+  on ? $('#modeBtn').after($('#guide')) : $('.phone').append($('#guide')); // beside a real phone the guide moves to the side, so the phone gets full height
+  if (on) { pump(); syncBacklight(); }
+  paintNote();
+}
+
+function paintNote() {
+  $('#modeBtn').hidden = !device?.ok;
+  $('#modeBtn').textContent = live ? 'Use the practice phone' : '📱 Use the real phone';
+  $('#realNote').textContent = live
+    ? 'Real phone mode: this is a live Android device, mirrored through adb. The guide reads its actual screen to find each button, and your taps and swipes here land on the device. No microphone? Tap the orange chips.'
+    : SIM_NOTE + (!device || device.ok ? '' : device.reason === 'off'
+      ? ' Real phone mode: off. Start with REAL_PHONE=1 to guide a real Android emulator or USB phone.'
+      : ' Real phone mode is on, but adb found no device (' + device.reason + '). Start an emulator and reload.');
+}
+$('#modeBtn').onclick = () => setLive(!live);
+
+// ================= voice out: browser speech synthesis (no key) =================
+let speaking = false, speakId = 0;
+
+// Browsers load their voice list late; wait for it once so the first sentence gets the right voice.
+const voicesReady = new Promise((ready) => {
+  if (!('speechSynthesis' in window) || speechSynthesis.getVoices().length) return ready();
+  speechSynthesis.onvoiceschanged = ready;
+  setTimeout(ready, 1500);
+});
+function voiceFor(l) {
+  const all = speechSynthesis.getVoices(), tag = (v) => v.lang.replace('_', '-').toLowerCase();
+  const fits = [...all.filter((v) => tag(v) === l + '-in'), ...all.filter((v) => tag(v).startsWith(l))];
+  return fits.find((v) => /google/i.test(v.name)) || fits[0];
+}
+
+function speak(pair) {
+  const id = ++speakId;
+  speaking = true;
+  stopRec(); // never listen to ourselves
+  setMic();
+  return new Promise(async (resolve) => {
+    const done = () => { if (id === speakId) { speaking = false; setMic(); startRec(); } resolve(); };
+    if (!('speechSynthesis' in window)) return done();
+    await voicesReady;
+    if (id !== speakId) return resolve(); // something newer started speaking while we waited
+    // No Hindi voice on this device? An English voice would skip the Hindi and read out only the punctuation
+    // ("comma, exclamation point"), so speak the English line instead. The caption stays in Hindi.
+    const l = lang === 'hi' && speechSynthesis.getVoices().length && !voiceFor('hi') ? 'en' : lang;
+    const text = pair[l === 'hi' ? 0 : 1];
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = l === 'hi' ? 'hi-IN' : 'en-IN';
+    u.voice = voiceFor(l) || null;
+    u.rate = 0.9; // a little slower, for older ears
+    u.onend = u.onerror = done;
+    setTimeout(done, 2000 + text.length * 110); // Chrome sometimes never fires onend
+    speechSynthesis.speak(u);
+  });
+}
+
+// ================= voice in: browser speech recognition (no key) =================
+// ponytail: Web Speech API = Chrome/Edge only, needs internet, beeps on Android at every restart.
+// Upgrade path: streaming ASR (Bhashini, a paid speech API, or self-hosted Whisper) behind the same hear(text) call.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec, micOn = false, recLive = false;
+
+function initRec() {
+  rec = new SR();
+  rec.interimResults = true;
+  rec.onstart = () => { recLive = true; setMic(); };
+  rec.onend = () => { recLive = false; setMic(); setTimeout(startRec, 300); }; // keep listening until mic is turned off
+  rec.onerror = (e) => { if (/not-allowed|audio-capture/.test(e.error)) { micOn = false; caption(L.noMic); } };
+  rec.onresult = (e) => {
+    const r = e.results[e.results.length - 1];
+    $('#heard').textContent = '“' + r[0].transcript + '”';
+    if (r.isFinal) hear(r[0].transcript);
+  };
+}
+function startRec() {
+  if (!rec || !micOn || speaking || recLive) return;
+  rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  try { rec.start(); } catch { /* already starting */ }
+}
+function stopRec() { if (rec && recLive) rec.abort(); }
+
+function setMic() {
+  const m = $('#mic');
+  m.className = speaking ? 'speaking' : micOn ? 'listening' : '';
+  m.textContent = pick(speaking ? L.micSpeaking : micOn ? L.micOn : L.micOff);
+}
+
+$('#mic').onclick = () => {
+  if (!SR) return say(L.noSR);
+  micOn = !micOn;
+  if (!micOn) { stopRec(); return setMic(); }
+  rec || initRec();
+  guide.task ? startRec() : say(L.greet); // greeting also unlocks audio; listening starts when it ends
+  setMic();
+};
+
+$('#langBtn').onclick = () => {
+  lang = lang === 'hi' ? 'en' : 'hi';
+  stopRec(); // restarts in the new language
+  paint();
+};
+
+function paint() {
+  $('#langBtn').textContent = '🌐 ' + pick(L.lang);
+  caption(lastCap);
+  chips();
+  setMic();
+}
+
+const tick = () => ($('#clock').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }));
+tick();
+setInterval(tick, 30000);
+render();
+paint();
+paintNote();
+window.speechSynthesis?.getVoices(); // warm the voice list (it loads asynchronously)
+// Is there an adb bridge with a phone behind it? On static hosting this simply fails and the practice phone stays.
+fetch('api/device').then((r) => r.json()).then((d) => { device = d; d.ok ? setLive(true) : paintNote(); }).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+ "cards": {
+  "story": {
+   "seconds": 16.177,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "It's nine at night. Your mother's phone is too bright, and you are a thousand kilometres away.",
+     "at": 0.7,
+     "dur": 5.529
+    },
+    {
+     "id": "n2",
+     "text": "She knows what she wants. She just can't find it, behind small icons and English menus.",
+     "at": 6.779,
+     "dur": 6.354
+    },
+    {
+     "id": "n3",
+     "text": "What if she could simply say it?",
+     "at": 13.683,
+     "dur": 1.795
+    }
+   ]
+  },
+  "title": {
+   "seconds": 4.656,
+   "lines": [
+    {
+     "id": "n4",
+     "text": "This is Bolo Guide, running on a real Android phone.",
+     "at": 0.5,
+     "dur": 3.256
+    }
+   ]
+  },
+  "outro": {
+   "seconds": 14.207,
+   "lines": [
+    {
+     "id": "n13",
+     "text": "Bolo Guide. One command to run, and no API keys. Next: an Android app that draws the ring on the phone itself.",
+     "at": 0.6,
+     "dur": 8.607
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "real-font": [
+   {
+    "id": "n5",
+    "text": "It opens Settings, finds the right row on the live screen, and circles it.",
+    "at": 12.557,
+    "dur": 5.081
+   },
+   {
+    "id": "n6",
+    "text": "Three guided taps, and the text is bigger.",
+    "at": 31.361,
+    "dur": 2.691
+   }
+  ],
+  "real-wifi": [
+   {
+    "id": "n7",
+    "text": "Don't want to tap at all? Just say: you do it.",
+    "at": 8.249,
+    "dur": 3.25
+   },
+   {
+    "id": "n8",
+    "text": "Now the guide presses every button itself. Wi-Fi is on, hands free.",
+    "at": 21.145,
+    "dur": 4.522
+   }
+  ],
+  "practice-brightness": [
+   {
+    "id": "n9",
+    "text": "No phone attached? The same guide runs on a built-in practice phone.",
+    "at": 7.553,
+    "dur": 3.894
+   },
+   {
+    "id": "n10",
+    "text": "A wrong tap breaks nothing. It simply points again.",
+    "at": 16.049,
+    "dur": 3.234
+   },
+   {
+    "id": "n11",
+    "text": "Did not catch that? Just ask it to repeat.",
+    "at": 26.696,
+    "dur": 3.07
+   },
+   {
+    "id": "n12",
+    "text": "Slide, and the screen really dims.",
+    "at": 35.716,
+    "dur": 2.439
+   }
+  ]
+ }
+}

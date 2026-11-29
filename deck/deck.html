@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bolo Guide: Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d2433; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 52px 72px 44px; background: #fff7ec; page-break-after: always; break-after: page; position: relative; overflow: hidden; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #f57c00; }
+  .kicker { font-size: 15px; font-weight: 700; text-transform: uppercase; color: #f57c00; margin: 0 0 8px; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 22px; }
+  h2 { font-size: 21px; margin: 0 0 8px; color: #f57c00; }
+  p, li { font-size: 21px; line-height: 1.45; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 9px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px 22px; }
+  .card p, .card li { font-size: 18px; }
+  .card p.big, p.big { font-size: 52px; font-weight: 800; color: #f57c00; line-height: 1; margin: 0 0 6px; }
+  table.tight th, table.tight td { font-size: 13.5px; padding: 6px 10px; line-height: 1.3; }
+  .src { font-size: 13px; color: #5d6679; position: absolute; left: 72px; right: 72px; bottom: 22px; margin: 0; }
+  .n { position: absolute; right: 36px; bottom: 20px; font-size: 13px; color: #5d6679; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; font-size: 14.5px; line-height: 1.35; border-bottom: 1px solid #f0e3d0; }
+  th { background: #1d2433; color: #fff; font-size: 13px; text-transform: uppercase; }
+  .title { display: flex; flex-direction: column; justify-content: center; background: #1d2433; color: #fff; }
+  .title h1 { font-size: 76px; margin-bottom: 10px; }
+  .title h1 span { color: #f57c00; }
+  .title p { font-size: 28px; color: #e8dccb; max-width: 900px; }
+  .title .meta { font-size: 18px; color: #f57c00; font-weight: 700; text-transform: uppercase; margin-top: 30px; }
+  .quote { font-size: 26px; font-style: italic; border-left: 5px solid #f57c00; padding-left: 18px; margin: 0 0 18px; }
+  small { font-size: 15px; color: #5d6679; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <h1>Bolo Guide <span>बोलो गाइड</span></h1>
+  <p>A voice-first phone helper for India's elders. Say what you want to do. The guide circles the exact button and talks you through it, in your language.</p>
+  <p class="meta">Round 2 prototype · Theme: Everyday access for all</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h1>Older Indians have smartphones they cannot operate</h1>
+  <div class="cols">
+    <ul>
+      <li>Simple tasks such as lowering the brightness, making text bigger or turning on Wi-Fi mean hunting through menus with small icons and English labels.</li>
+      <li>Today's workaround is another person: a child, a grandchild or a neighbour. When no one is around, the task is abandoned.</li>
+      <li>It happens almost every day. Each new task, app update or unfamiliar screen leaves them stuck again.</li>
+      <li>Each failure teaches them that the phone is "not for me", so they stop trying.</li>
+    </ul>
+    <div>
+      <div class="card" style="margin-bottom:18px">
+        <p class="big">66%</p>
+        <p>of elderly respondents in India say digital tools are too confusing.</p>
+      </div>
+      <div class="card">
+        <p class="big">51%</p>
+        <p>avoid digital modes because they are afraid of making a mistake.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Source: HelpAge India survey, June 2025, as reported by Outlook Money.</p>
+  <span class="n">2</span>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Users</p>
+  <h1>Who we are building for</h1>
+  <div class="cols3">
+    <div class="card">
+      <h2>Primary user</h2>
+      <p>People aged 60 and above who own or share a smartphone. Hindi-first, limited English, weaker eyesight, not confident typing or searching.</p>
+      <p>They can describe what they want out loud. They cannot name the menu it lives in.</p>
+    </div>
+    <div class="card">
+      <h2>Second user</h2>
+      <p>First-time smartphone users of any age, in cities, towns and villages, who face the same English menus.</p>
+    </div>
+    <div class="card">
+      <h2>Who installs it</h2>
+      <p>The adult son or daughter, often living in another city, who is the family's phone support today.</p>
+      <p>Their motive: "Set it up once and my parents stop being stuck when I am not there."</p>
+    </div>
+  </div>
+  <p style="margin-top:22px"><b>Illustrative example:</b> a 67-year-old in Kanpur whose son set up her phone before returning to Bengaluru. The screen is too bright at night. She knows what she wants and has no idea where the setting is.</p>
+  <span class="n">3</span>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">The solution</p>
+  <h1>Say it. See exactly where to tap. Hear what to do.</h1>
+  <div class="cols">
+    <ol>
+      <li><b>Speak.</b> "Screen ki brightness kam karo" (reduce the screen brightness).</li>
+      <li><b>The guide understands</b> and replies in Hindi: "Theek hai, screen ki roshni kam karte hain."</li>
+      <li><b>A glowing ring circles the exact button.</b> Everything else is dimmed, and a voice says "Ab is button ko dabaiye" (now tap this button).</li>
+      <li><b>One step at a time.</b> When the user taps, the ring moves to the next button.</li>
+      <li><b>Done.</b> "Ho gaya!" The setting has changed, and the user has seen where it lives.</li>
+    </ol>
+    <div class="card">
+      <h2>Spoken controls, at the user's pace</h2>
+      <ul>
+        <li>"Dobara batao" (tell me again): repeats the step.</li>
+        <li>"Ruko" (wait): pauses and stops reminding.</li>
+        <li>"Aap kar do" (you do it): the guide does the remaining steps itself, so the whole task is done by voice alone.</li>
+        <li>Wrong tap: nothing breaks. The guide says "Yeh nahi" (not that one) and points again.</li>
+        <li>Silence: after 20 seconds it gently repeats the step.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="n">4</span>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">Why voice comes first</p>
+  <h1>Voice is the only interface these users already know</h1>
+  <div class="cols">
+    <ul>
+      <li><b>They cannot search.</b> Search needs typing, spelling and knowing that brightness lives under "Display".</li>
+      <li><b>They cannot read the menus.</b> Small text, English labels.</li>
+      <li><b>They can talk.</b> They already explain the problem out loud to a grandchild. Bolo Guide takes the grandchild's place.</li>
+      <li><b>Hearing beats reading.</b> Instructions come as slow spoken Hindi while their eyes stay on the button.</li>
+    </ul>
+    <div class="card">
+      <h2>What the brief asks for</h2>
+      <p>"Think of something people in India do today by typing, tapping or filling forms, and make it work by voice."</p>
+      <h2 style="margin-top:14px">How Bolo Guide answers it</h2>
+      <p>Changing a phone setting today takes four or five correct taps through English menus. With Bolo Guide it takes one sentence, plus either guided taps or "Aap kar do" and no taps at all.</p>
+      <p>Take the voice away and nothing is left. It is the whole product, not a feature added to an app.</p>
+    </div>
+  </div>
+  <span class="n">5</span>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">The prototype</p>
+  <h1>What works today, end to end</h1>
+  <div class="cols">
+    <div>
+      <h2>Working</h2>
+      <ul>
+        <li>Speech in and speech out, in Hindi and English, with no API keys.</li>
+        <li>Understands Hindi, Hinglish and English phrasing.</li>
+        <li>Four tasks, each in both directions: brightness, font size, Wi-Fi, ring volume.</li>
+        <li>Step-by-step ring and spoken instruction, repeat, pause, cancel, wrong-tap correction, reminder on silence.</li>
+        <li>Hands-free mode: "Aap kar do" completes the task without a tap.</li>
+        <li><b>Works on a real Android device.</b> In real phone mode the guide reads the live screen of an Android emulator or USB phone, rings the actual row in Android's own Settings app, and confirms a step only when the phone's setting has changed.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Two ways to run it</h2>
+      <ul>
+        <li><b>docker compose up</b> starts a built-in practice phone: an English-language Android-style settings app in the page. Nothing else to install.</li>
+        <li><b>REAL_PHONE=1 docker compose up</b> drives a real Android device through adb, Android's developer bridge.</li>
+      </ul>
+      <h2 style="margin-top:16px">Honest limits</h2>
+      <ul>
+        <li>The real device is reached through a developer tool, not yet an installed app. It is tuned to stock Android Settings in English.</li>
+        <li>Voice input needs Chrome or Edge with internet. Other browsers get tap-to-say buttons.</li>
+        <li>Intent understanding is keyword matching over four tasks.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="n">6</span>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">How it works</p>
+  <h1>One small engine, three ways to reach the screen</h1>
+  <table>
+    <tr><th>Stage</th><th>Prototype (today)</th><th>Production (Android app)</th></tr>
+    <tr><td><b>Speech to text</b></td><td>Browser Web Speech API, Hindi (hi-IN) and English (en-IN)</td><td>Bhashini speech recognition, with a paid provider or self-hosted open model as fallback</td></tr>
+    <tr><td><b>Intent</b></td><td>Keyword matcher for Hindi, Hinglish and English. Handles spelling variants in Devanagari.</td><td>Same matcher for the most common tasks at zero cost. A language model only for requests it does not recognise.</td></tr>
+    <tr><td><b>Walkthrough</b></td><td>A list of steps. Each step is one button, one sentence and an optional "is it done" check.</td><td>Same step lists, written per task and adapted per phone brand.</td></tr>
+    <tr><td><b>Finding the button</b></td><td>Practice phone: an element in the page. Real phone mode: the live screen contents, read through adb, matched by on-screen text.</td><td>Android AccessibilityService reads the live screen and finds the button by its text and role, not by fixed coordinates.</td></tr>
+    <tr><td><b>Showing and telling</b></td><td>Ring and spotlight drawn over the practice phone or over the mirrored real screen. Browser speech output.</td><td>System overlay drawn over the real app. Pre-recorded Hindi audio for the fixed step sentences.</td></tr>
+    <tr><td><b>Doing it for the user</b></td><td>The page performs the tap, or sends it to the real device through adb</td><td>AccessibilityService performs the tap on the real button.</td></tr>
+  </table>
+  <p style="margin-top:18px">The prototype is one page and one small server with no installed packages. There is no database or account, and nothing the user says is stored by us. Real phone mode reads the same screen information that AccessibilityService gives an installed app.</p>
+  <span class="n">7</span>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Addressable market</p>
+  <h1>About 65 million older smartphone users today, and growing fast</h1>
+  <div class="cols3">
+    <div class="card">
+      <h2>Total: older Indians</h2>
+      <p class="big">149 million</p>
+      <p>people aged 60+ in 2022, 10.5% of the population. Projected to reach 347 million (20.8%) by 2050.</p>
+    </div>
+    <div class="card">
+      <h2>Reachable: with a smartphone</h2>
+      <p class="big">~65 million</p>
+      <p>Our estimate: 149 million × about 44% smartphone access (44.7% for ages 60 to 69, 42% for 70+).</p>
+    </div>
+    <div class="card">
+      <h2>First target: Hindi-first</h2>
+      <p class="big">~28 million</p>
+      <p>Our estimate: 65 million × 43.6%, the share of Indians reporting Hindi as mother tongue in Census 2011.</p>
+    </div>
+  </div>
+  <ul style="margin-top:20px">
+    <li>The 60+ population is projected to grow 134% between 2022 and 2050, against 18% for the population overall.</li>
+    <li>Smartphone access among people in their fifties is already 57.9%, so each year's new seniors arrive with a phone in hand.</li>
+    <li>Not counted above: first-time smartphone users of any age.</li>
+    <li>Year-one goal (a target, not a forecast): 100,000 installs in Hindi-speaking states.</li>
+  </ul>
+  <p class="src">Sources: UNFPA and IIPS, India Ageing Report 2023. NSS Comprehensive Modular Survey: Telecom 2025, as reported by Ideas for India. Census of India 2011.</p>
+  <span class="n">8</span>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Third-party dependencies</p>
+  <h1>What we depend on, its cost and its risks</h1>
+  <table class="tight">
+    <tr><th>Dependency</th><th>Used for</th><th>Cost</th><th>Availability and cost risk</th><th>Our mitigation</th></tr>
+    <tr><td><b>Web Speech API</b> (Chrome, Edge)</td><td>Prototype speech to text and speech output</td><td>Free, no key</td><td>Chrome and Edge only. Audio goes to the browser vendor's servers, so it needs internet. No uptime or quota guarantee. Hindi voice quality varies by device.</td><td>Speech sits behind a single function, so the provider can be swapped. Captions always show the spoken text.</td></tr>
+    <tr><td><b>Bhashini</b> (Government of India)</td><td>Production speech recognition and speech output in 22 Indian languages</td><td>Free developer access on registration</td><td>Rate limits are not clearly published. Heavy commercial use needs a separate arrangement. No uptime guarantee. Quality varies by language.</td><td>Use as the low-cost primary, with automatic fallback to a paid provider.</td></tr>
+    <tr><td><b>Paid Indian-language speech API</b></td><td>Fallback for speech when the free service is slow or down</td><td>Pay per use. One Indian provider's published rate is about Rs 30 per hour of audio for speech to text.</td><td>Prices change, and providers in this market are young companies. The rate needs rechecking before launch.</td><td>A request is about 20 seconds of speech, roughly Rs 0.17. Step sentences are a fixed set, so their audio is generated once and reused.</td></tr>
+    <tr><td><b>Open speech models</b> (Whisper, AI4Bharat)</td><td>Self-hosted fallback, later on-device</td><td>No licence fee. Server cost to host.</td><td>Hosting cost and latency. Accuracy on elderly and regional accents is unproven.</td><td>Test on recordings from pilot users before relying on it.</td></tr>
+    <tr><td><b>Android screen access</b>: adb today, AccessibilityService in production</td><td>Reading the real screen and drawing the ring</td><td>Free</td><td>adb is a developer tool and needs USB debugging, so it cannot ship to users. Google Play allows AccessibilityService only for genuine accessibility use and requires disclosure. Menus differ across phone brands.</td><td>Accessibility is our core use. Buttons are found by on-screen text, not position. Start with the three most common phone brands.</td></tr>
+    <tr><td><b>Language model</b> (optional)</td><td>Requests the keyword matcher does not recognise</td><td>Per-use fee</td><td>Cost and delay per request</td><td>Only called when the free matcher fails.</td></tr>
+  </table>
+  <span class="n">9</span>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Alternatives today</p>
+  <h1>Why existing options leave these users stuck</h1>
+  <table>
+    <tr><th>Option</th><th>What it does well</th><th>Where it fails our user</th></tr>
+    <tr><td><b>Asking a family member</b></td><td>Patient, speaks their language, free</td><td>Not there when needed. The helper usually does it for them, so nothing is learned.</td></tr>
+    <tr><td><b>Phone voice assistants</b></td><td>Can carry out some actions by voice</td><td>Built to act, not to show where things are. Where the assistant has no action for a request, the user is back in the menus alone.</td></tr>
+    <tr><td><b>Easy mode and senior launchers</b></td><td>Bigger icons on the home screen</td><td>Help ends at the home screen. Inside Settings or any other app, the menus are unchanged.</td></tr>
+    <tr><td><b>Video tutorials</b></td><td>Free and plentiful</td><td>Need searching and reading to find. The phone in the video rarely matches theirs, and a video cannot wait for them.</td></tr>
+    <tr><td><b>Bolo Guide</b></td><td colspan="2">Works on the user's own screen, in their language, at their pace. It can teach the steps or do them, and the user chooses by speaking.</td></tr>
+  </table>
+  <span class="n">10</span>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">Go to market</p>
+  <h1>Launch plan: the family installs it, the elder uses it</h1>
+  <div class="cols">
+    <div>
+      <h2>Step 1. Pilot (through Round 3)</h2>
+      <p>Android app with the real-screen overlay, the 10 most-asked tasks, Hindi. Test with about 30 elders through senior citizen clubs and housing societies. Measure tasks completed with no human help.</p>
+      <h2>Step 2. Launch (months 0 to 3)</h2>
+      <p>Google Play release in Hindi and Hinglish with 25 tasks, including WhatsApp basics, video calls and volume. Reach adult children through short Hindi videos and shareable WhatsApp messages: "Install this on your parents' phone."</p>
+    </div>
+    <div>
+      <h2>Step 3. Widen (months 3 to 9)</h2>
+      <p>Add five more languages through Bhashini. Partner with elder-care organisations, resident welfare associations and Common Service Centres to reach towns and villages.</p>
+      <h2>Step 4. Revenue</h2>
+      <p>Free for users. Banks, insurers and government apps pay for guided walkthroughs of their own apps, for example submitting a pension life certificate. Phone makers and telecom operators license it as a built-in senior mode.</p>
+      <h2>What we will measure</h2>
+      <p>Tasks completed without help, weekly repeat use, share of tasks done hands-free.</p>
+    </div>
+  </div>
+  <span class="n">11</span>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">Risks and next steps</p>
+  <h1>What could stop us, and what we build in Round 3</h1>
+  <div class="cols">
+    <div>
+      <h2>Main risks</h2>
+      <ul>
+        <li><b>Speech accuracy</b> for elderly voices, dialects and noisy homes. We will collect pilot recordings and tune on them.</li>
+        <li><b>Phone variety.</b> Settings menus differ by brand and Android version. We find buttons by reading the screen and start with three brands.</li>
+        <li><b>Trust.</b> An app that reads the screen must earn it: no account, nothing stored, a plain-language disclosure, and it never touches payment screens.</li>
+        <li><b>Play Store approval</b> for accessibility permission. Our use is the purpose the API exists for.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Round 3 build</h2>
+      <ol>
+        <li>Android app that draws the ring on the phone itself, replacing today's adb bridge.</li>
+        <li>Ten tasks chosen from what pilot users actually ask.</li>
+        <li>Bhashini speech recognition with a fallback provider.</li>
+        <li>Pre-recorded, natural Hindi voice for all step sentences.</li>
+        <li>A small pilot, with completion rates reported honestly.</li>
+      </ol>
+      <p class="quote" style="margin-top:20px">"Bolo, phone sikha dega." Speak, and the phone will teach you.</p>
+    </div>
+  </div>
+  <span class="n">12</span>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="kicker">Sources</p>
+  <h1>Where the numbers come from</h1>
+  <ul>
+    <li>UNFPA India and International Institute for Population Sciences, India Ageing Report 2023: 149 million people aged 60+ in 2022 (10.5%), 347 million by 2050 (20.8%), growth of 134% for 60+ against 18% overall.</li>
+    <li>NSS Comprehensive Modular Survey: Telecom 2025, as reported by Ideas for India, "Making India's digital public infrastructure work for older citizens": smartphone access of 44.7% (ages 60 to 69), 42% (70+), 57.9% (fifties).</li>
+    <li>HelpAge India survey, June 2025, as reported by Outlook Money: 66% of elderly respondents find digital tools too confusing, 51% fear making errors.</li>
+    <li>Census of India 2011: 43.6% of the population reported Hindi as mother tongue.</li>
+    <li>Paid speech API rate: one Indian provider's published pricing, as reported by third-party pricing summaries in late 2026. Bhashini access terms as described in third-party summaries. Both need confirming with the providers before launch.</li>
+  </ul>
+  <p style="margin-top:18px"><small>The 65 million and 28 million figures are our own estimates from the sources above. The Rs 0.17 per request figure is our own arithmetic: 20 seconds of audio at Rs 30 per hour.</small></p>
+  <span class="n">13</span>
+</section>
+
+</body>
+</html>
